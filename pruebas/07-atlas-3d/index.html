@@ -12,7 +12,7 @@
 <div id="rotulos"></div>
 
 <header id="marca">
-  <a class="volver" href="../../index.html" title="Volver a las pruebas">‹</a>
+  <a class="volver" id="volverAtras" href="index.html" title="Volver">‹</a>
   <span class="raya"></span><b>STORYMAPS</b>
 </header>
 
@@ -79,7 +79,7 @@
 
 <div id="portada">
   <img src="img/titulo.png" alt="STORYMAPS · Atlas de la galaxia">
-  <button id="entrar" class="dorado">Entrar</button>
+  <button id="entrar" class="dorado" disabled>Cargando…</button>
 </div>
 <div id="velo"></div>
 
@@ -89,6 +89,12 @@
 <script src="../../datos/galaxia.js"></script>
 <script src="../../datos/sw-ep4.js"></script>
 <script src="../../datos/tatooine-lugares.js?v=3"></script>
-<script src="app.js?v=37"></script>
+<script src="app.js?v=38"></script>
+<script>
+/* Cargador: «Entrar» se habilita cuando terminó de bajar todo; la barra muestra el avance. */
+(function(){const b=document.getElementById("entrar");
+ const ok=()=>{b.disabled=false;b.textContent="Entrar";};
+ if(document.readyState==="complete")ok();else addEventListener("load",ok);})();
+</script>
 </body>
 </html>

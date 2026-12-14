@@ -230,7 +230,13 @@ function cuadro(t) {
   if (inclAnim) { const k = Math.min(1, (t - inclAnim.t0) / inclAnim.ms), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
     incl = inclAnim.de + (inclAnim.a - inclAnim.de) * e; if (inclAnim.g1 !== undefined) giro = inclAnim.g0 + (inclAnim.g1 - inclAnim.g0) * e; if (k >= 1) inclAnim = null; }
   if (SIS.activo) { estrellasMat.uniforms.tiempo.value = tiempo; marcasMat.uniforms.op.value = 0; matRuta.opacity = 0;
-    polvoMat.uniforms.op.value = .5; nucleo.material.opacity = .15; cuadroSistema(t); requestAnimationFrame(cuadro); return; }
+    polvoMat.uniforms.op.value = .5; nucleo.material.opacity = .15; cuadroSistema(t); /* ‹ de la marca: sube un nivel (sistema → galaxia) y, desde la galaxia, vuelve a la portada; nunca al listado de pruebas. */
+$("volverAtras").onclick = e => {
+  e.preventDefault();
+  if (document.body.classList.contains("en-sistema")) { $("sisVolver").click(); return; }
+  location.href = location.pathname;
+};
+requestAnimationFrame(cuadro); return; }
   ponerCamara();
   const zr = vista.z / zAjuste;
   estrellasMat.uniforms.tiempo.value = marcasMat.uniforms.tiempo.value = tiempo;
