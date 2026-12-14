@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Sistema Tatoo</title>
+<link rel="stylesheet" href="../../comun/tema.css">
+<link rel="stylesheet" href="style.css?v=6">
+</head>
+<body class="sistema">
+<div id="escenario">
+  <div id="fondo"><canvas id="vida"></canvas></div>
+  <canvas id="chispas"></canvas>
+  <button id="tatooine" aria-label="Bajar al planeta Tatooine"><span class="anillo"></span><b>Tatooine</b></button>
+  <div id="vineta"></div>
+</div>
+<canvas id="salto"></canvas>
+<div id="flash"></div>
+
+<header id="marca">
+  <a class="volver" href="index.html?directo" title="Volver a la galaxia">‹</a>
+  <span class="raya"></span><b>STORYMAPS</b>
+</header>
+<a id="reinicio" href="index.html" title="Partir desde el inicio">↺ Desde el inicio</a>
+<div id="migas">Galaxia · <b>Sistema Tatoo</b></div>
+
+<nav id="zoom" aria-label="Acercar y alejar">
+  <button class="panel solo" id="son" title="Sonido ambiente">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8a5 5 0 010 8M18.5 5.5a9 9 0 010 13" class="ondas"/></svg></button>
+</nav>
+
+<footer id="tiempo" class="panel" aria-label="Línea de tiempo">
+  <span class="etiqueta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Línea de tiempo</span>
+  <ol id="eras"></ol>
+</footer>
+
+<div id="velo"></div>
+
+<script src="vida.js?v=6"></script>
+<script src="sistema.js?v=6"></script>
+</body>
+</html>

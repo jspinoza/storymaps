@@ -1,0 +1,25 @@
+html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:ui-monospace,Menlo,monospace;color:#dfe6ff}
+#lienzo{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+#lienzo:active{cursor:grabbing}
+#rotulos{position:fixed;inset:0;pointer-events:none}
+.rot{position:absolute;transform:translate(14px,-50%);white-space:nowrap;font-size:15px;text-shadow:0 0 6px #000;pointer-events:auto;cursor:pointer;opacity:.9;transition:opacity .3s}
+.rot:hover{color:#fff;opacity:1}
+.rot.heroe{color:#ffd58a;font-size:17px}
+.rot.heroe::before{content:"";position:absolute;left:-20px;top:50%;width:12px;height:12px;margin-top:-7px;border:1px solid #ffd58a;border-radius:50%}
+.barra{position:fixed;top:16px;left:18px;display:flex;gap:14px;align-items:center}
+.barra button,.escala button{background:none;border:1px solid #ffffff40;color:#dfe6ff;font:inherit;font-size:13px;padding:6px 10px;border-radius:4px;cursor:pointer}
+.barra button:hover,.escala button:hover{border-color:#fff}
+#donde{font-size:14px;opacity:.8}
+.escala{position:fixed;right:18px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:46px;align-items:flex-end;padding-right:22px}
+.riel{position:absolute;right:0;top:4px;bottom:4px;width:1px;background:#ffffff70}
+#marca{position:absolute;right:-7px;width:15px;height:2px;background:#fff;top:0}
+.escala button{border:none;padding:2px 4px;opacity:.6}
+.escala button.activo{opacity:1;color:#fff}
+.ayuda{position:fixed;bottom:12px;left:0;right:0;text-align:center;font-size:12px;opacity:.5;margin:0}
+.rot.heroe.abajo{transform:translate(-50%,8px)}
+.rot.imp{font-size:13px;color:#f3e6c8}
+.rot.imp::before{content:"";position:absolute;left:-11px;top:50%;width:5px;height:5px;margin-top:-3px;background:#ffe3a8;border-radius:50%;box-shadow:0 0 6px #ffcf7a}
+.region{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font-family:Palatino,Georgia,serif;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:#cfd8f0;text-shadow:0 0 8px #000;pointer-events:none}
+.rot{font-family:Palatino,Georgia,serif;font-size:13px;color:#e9eefc}
+.rot.imp{font-size:14px;font-weight:600;color:#fff1cf}
+.rot.heroe{font-family:Palatino,Georgia,serif;font-weight:700}

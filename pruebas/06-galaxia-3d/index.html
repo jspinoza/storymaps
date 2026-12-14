@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STORYMAPS · Galaxia 3D (prueba)</title>
+<link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+<canvas id="lienzo"></canvas>
+<div id="rotulos"></div>
+
+<header class="barra">
+  <button id="inicio" title="Volver a la galaxia completa">↺ Galaxia</button>
+  <span id="donde">Galaxia</span>
+</header>
+
+<nav class="escala" aria-label="Escala">
+  <div class="riel"><div id="marca"></div></div>
+  <button data-nivel="galaxia">Galaxia</button>
+  <button data-nivel="region">Región</button>
+  <button data-nivel="sistema">Sistema</button>
+  <button data-nivel="planeta">Planeta</button>
+</nav>
+
+<p class="ayuda">Rueda o pellizco: acercar · Arrastrar: girar · Clic en un nombre: viajar</p>
+
+<script src="lib/three.min.js"></script>
+<script src="densidad.js"></script>
+<script src="../../datos/planetas.js"></script>
+<script src="app.js?v=20"></script>
+</body>
+</html>

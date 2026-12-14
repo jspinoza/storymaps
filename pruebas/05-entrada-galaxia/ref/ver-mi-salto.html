@@ -1,0 +1,38 @@
+<!doctype html><meta charset=utf-8>
+<title>Mi salto NUEVO (túnel azul) en bucle</title>
+<style>html,body{margin:0;height:100%;background:#0a2060;overflow:hidden}#salto{position:fixed;inset:0}</style>
+<canvas id="salto"></canvas>
+<script>
+const c=document.getElementById("salto"),g=c.getContext("2d");
+let w,h,cxp,cyp;const re=()=>{w=c.width=innerWidth;h=c.height=innerHeight;cxp=w/2;cyp=h/2;};re();addEventListener("resize",re);
+const diag=Math.hypot(w,h);
+function nace(ini){return{a:Math.random()*Math.PI*2,r:ini?Math.random()*diag*.5:Math.random()*20,z:Math.random()};}
+let est=Array.from({length:1100},()=>nace(true));
+const blobs=Array.from({length:9},()=>({a:Math.random()*Math.PI*2,rad:.1+Math.random()*.42,w:.28+Math.random()*.5,giro:(Math.random()-.5)*.5}));
+const dur=1600;let t0=performance.now();
+function paso(t){
+  let k=Math.min(1,(t-t0)/dur);
+  const I=Math.pow(1-k,.8);
+  const vel=(1-Math.pow(k,.9))*96+2;
+  g.globalCompositeOperation="source-over";g.fillStyle=`rgba(6,16,46,${.30+.08*I})`;g.fillRect(0,0,w,h);
+  g.globalCompositeOperation="lighter";
+  const gr=g.createRadialGradient(cxp,cyp,0,cxp,cyp,diag*.62);
+  gr.addColorStop(0,`rgba(220,238,255,${.9*I})`);gr.addColorStop(.22,`rgba(110,170,255,${.6*I})`);
+  gr.addColorStop(.55,`rgba(30,80,205,${.32*I})`);gr.addColorStop(1,"rgba(8,26,86,0)");
+  g.fillStyle=gr;g.fillRect(0,0,w,h);
+  for(const b of blobs){b.a+=b.giro*.035;const bx=cxp+Math.cos(b.a)*diag*b.rad,by=cyp+Math.sin(b.a)*diag*b.rad,br=diag*b.w*(.45+.55*I);
+    const bg=g.createRadialGradient(bx,by,0,bx,by,br);bg.addColorStop(0,`rgba(180,214,255,${.2*I})`);bg.addColorStop(1,"rgba(60,120,235,0)");
+    g.fillStyle=bg;g.beginPath();g.arc(bx,by,br,0,7);g.fill();}
+  g.lineCap="round";
+  for(const e of est){const r0=e.r;e.r+=vel*(0.5+e.z*1.4);const rb=Math.max(r0,e.r-(e.r-r0)*1.9);
+    const ca=Math.cos(e.a),sa=Math.sin(e.a);
+    const grd=g.createLinearGradient(cxp+ca*rb,cyp+sa*rb,cxp+ca*e.r,cyp+sa*e.r);
+    grd.addColorStop(0,"rgba(150,195,255,0)");grd.addColorStop(1,`rgba(${225+30*e.z|0},${238+17*e.z|0},255,${.75+.25*e.z})`);
+    g.strokeStyle=grd;g.lineWidth=(.8+2.4*e.z)*(1+.7*I);
+    g.beginPath();g.moveTo(cxp+ca*rb,cyp+sa*rb);g.lineTo(cxp+ca*e.r,cyp+sa*e.r);g.stroke();
+    if(e.r>diag*.82)Object.assign(e,nace(false));}
+  if(k>=1){t0=performance.now();est=Array.from({length:1100},()=>nace(true));}
+  requestAnimationFrame(paso);
+}
+requestAnimationFrame(paso);
+</script>

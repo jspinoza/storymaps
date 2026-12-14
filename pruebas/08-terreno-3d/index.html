@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prueba 08 · Terreno 3D de Tatooine</title>
+<link rel="stylesheet" href="../../comun/tema.css">
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:var(--fuente, system-ui);color:#f3e6c8}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:grab}
+#ui{position:fixed;top:18px;left:50%;transform:translateX(-50%);display:flex;gap:6px;padding:6px;border-radius:14px;background:rgba(14,18,30,.85);border:1px solid rgba(245,181,74,.3)}
+#ui button{background:none;border:0;color:#cdbf9f;font:14px inherit;padding:9px 14px;border-radius:10px;cursor:pointer}
+#ui button.activo{color:#f5b54a;background:rgba(245,181,74,.13)}
+#nota{position:fixed;bottom:16px;left:0;right:0;text-align:center;font-size:13px;opacity:.7}
+#relieve{position:fixed;right:18px;top:18px;padding:10px 12px;border-radius:12px;background:rgba(14,18,30,.85);border:1px solid rgba(245,181,74,.3);font-size:12px}
+#rotulos{position:fixed;inset:0;pointer-events:none}
+.lugar{position:absolute;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;pointer-events:auto;cursor:pointer}
+.lugar b{font:700 12px/1 var(--fuente, system-ui);letter-spacing:.12em;text-transform:uppercase;color:#f6ecd8;background:rgba(20,16,12,.72);
+  border:1px solid rgba(245,181,74,.35);padding:6px 10px;border-radius:8px;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.lugar i{width:1px;height:26px;background:linear-gradient(rgba(245,181,74,.9),rgba(245,181,74,0))}
+.lugar s{width:8px;height:8px;border-radius:50%;background:#ffd27a;box-shadow:0 0 10px #ffb347;margin-top:-4px;text-decoration:none}
+.lugar.otra b{font-weight:500;color:#e8dcc4;background:rgba(20,16,12,.55)}
+.lugar{cursor:pointer}.lugar:hover b{border-color:#f5b54a;color:#f5b54a}
+#ficha{position:fixed;left:20px;top:80px;bottom:20px;width:370px;overflow:auto;padding:18px 20px;border-radius:18px;background:rgba(18,16,14,.9);border:1px solid rgba(245,181,74,.25);box-shadow:0 20px 50px rgba(0,0,0,.45);color:#f3e6c8}
+#ficha[hidden]{display:none}
+#ficha h2{margin:0 0 4px;font-size:20px}#ficha>p{margin:0 0 12px;color:#cdbf9f;font-size:14px}
+#ficha .cerrar{position:absolute;top:10px;right:12px;background:none;border:0;font-size:22px;color:#cdbf9f;cursor:pointer}
+#ficha .galeria{display:flex;gap:8px;overflow-x:auto;margin:0 0 6px}#ficha .galeria img{height:96px;border-radius:10px;cursor:zoom-in}
+#ficha h3{margin:16px 0 8px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#bfae8c}
+.quienes-aqui{display:flex;flex-wrap:wrap;gap:6px}
+.quienes-aqui button{display:grid;gap:1px;text-align:left;padding:6px 10px;border-radius:10px;cursor:pointer;background:rgba(243,227,195,.05);border:1px solid rgba(243,227,195,.18);color:#f3e6c8;font:inherit}
+.quienes-aqui b{font-size:13px}.quienes-aqui small{font-size:11px;color:#bfae8c}
+.quienes-aqui button:hover,.quienes-aqui button.sel{border-color:#f5b54a;background:rgba(245,181,74,.12)}.quienes-aqui button.sel b{color:#f5b54a}
+.visitas{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.visitas li{display:grid;gap:3px;padding:9px 11px;border-radius:10px;background:rgba(243,227,195,.04);font-size:13.5px}
+.visitas .obra{color:#f5b54a;font-size:11.5px}.visitas .con{font-size:11.5px;color:#bfae8c}
+.ver-todo{margin-top:10px;background:none;border:1px solid rgba(243,227,195,.2);color:#f3e6c8;border-radius:999px;padding:6px 14px;cursor:pointer;font:inherit}
+#visor{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.85);display:grid;place-items:center;cursor:zoom-out}#visor[hidden]{display:none}
+#visor img{max-width:88vw;max-height:80vh;border-radius:12px}#visor p{color:#f3e6c8;text-align:center}
+#volverAtlas{position:fixed;top:18px;left:20px;z-index:20;display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:12px;background:rgba(14,18,30,.85);border:1px solid rgba(245,181,74,.3);color:#f3e6c8;text-decoration:none;font-size:14px}
+#volverAtlas:hover{color:#f5b54a;border-color:#f5b54a}
+body.atlas #ui,body.atlas #relieve{display:none}body.atlas #ficha{top:70px}
+#entrada{position:fixed;inset:0;z-index:60;background:#000;pointer-events:none;transition:opacity .5s ease-out}
+#acciones{position:fixed;top:18px;right:20px;z-index:20;display:flex;gap:8px}
+#acciones button,#recorrido button{padding:9px 14px;border-radius:12px;background:rgba(14,18,30,.85);border:1px solid rgba(245,181,74,.3);color:#f3e6c8;font:14px inherit;cursor:pointer}
+#acciones button:hover,#recorrido button:hover{color:#f5b54a;border-color:#f5b54a}
+#acciones .dorado:hover{color:#1a1208;background:#ffc866}#acciones .dorado{background:#f5b54a;color:#1a1208;border-color:#f5b54a;font-weight:600}
+#recorrido{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:25;width:min(620px,calc(100vw - 40px));padding:18px 22px;border-radius:18px;background:rgba(18,16,14,.92);border:1px solid rgba(245,181,74,.3);box-shadow:0 20px 50px rgba(0,0,0,.45)}
+#recorrido[hidden]{display:none}body:not(.atlas) #acciones{top:70px}
+#recorrido .num{font-size:11px;letter-spacing:.16em;color:#bfae8c}#recorrido h2{margin:4px 0 6px;font-size:22px;color:#f5b54a}
+#recorrido .desc{margin:0 0 8px;font-size:15px;line-height:1.45}#recorrido .hecho{margin:0 0 14px;font-size:13.5px;color:#cdbf9f;line-height:1.4}#recorrido .hecho b{color:#f3e6c8;font-weight:600}
+#recorrido .botones{display:flex;gap:8px;flex-wrap:wrap}#recorrido .salir{margin-left:auto}
+body:has(#recorrido:not([hidden])) #nota{display:none}
+</style></head><body>
+<canvas id="c"></canvas>
+<a id="volverAtlas" href="../07-atlas-3d/index.html?planeta=tatooine" hidden>‹ Volver al planeta</a>
+<div id="entrada" hidden></div>
+<script>if (/desde=atlas/.test(location.search)) { document.body.classList.add("atlas"); document.getElementById("volverAtlas").hidden = false;
+  var en = document.getElementById("entrada"); if (/embed=1/.test(location.search)) { document.getElementById("volverAtlas").onclick = function (e) { if (parent === window) return; e.preventDefault(); parent.postMessage("volverPlaneta", "*"); }; } else en.hidden = false; addEventListener("load", function () { requestAnimationFrame(function () { en.style.opacity = 0; }); }); }</script>
+<nav id="ui">
+  <button data-v="auto">1 · Pintura + relieve por código</button>
+  <button data-v="gpt">2 · Pintura + alturas de ChatGPT</button>
+  <button data-v="sat">3 · Vista satelital nueva</button>
+</nav>
+<label id="relieve">Relieve <input id="alto" type="range" min="0" max="100" value="40"></label>
+<p id="nota">Arrastrar: girar · Rueda: acercar · Mayús+arrastrar: desplazar</p>
+<script src="../../datos/sw-ep4.js"></script>
+<script src="../../datos/tatooine-lugares.js?v=3"></script>
+<script src="../../datos/hoth-lugares.js?v=1"></script>
+<div id="rotulos"></div>
+<section id="ficha" hidden></section>
+<div id="acciones"><button id="btnTodo">Ver todo el mapa</button><button id="btnRecorrido" class="dorado">Recorrido ›</button></div>
+<section id="recorrido" hidden><span class="num"></span><h2></h2><p class="desc"></p><p class="hecho"></p>
+  <div class="botones"><button class="ant">‹ Anterior</button><button class="sig">Siguiente ›</button><button class="pausa">Pausa</button><button class="ficha">Ver ficha</button><button class="salir">Salir</button></div></section>
+<div id="visor" hidden><img alt=""><p></p></div>
+<script src="../04-tatooine-planeta/lib/three.min.js"></script>
+<script src="kit.js?v=4"></script>
+<script src="app.js?v=54"></script>
+</body></html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prueba 03 · Tatooine con horizonte</title>
+<link rel="stylesheet" href="../../comun/tema.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="cielo"><div id="estrellas"></div></div>
+<main id="escena" aria-label="Mapa de Tatooine. Arrastra para moverte y usa la rueda para acercarte.">
+  <div id="mapa">
+    <div id="isla">
+      <img id="panorama" src="fondo-panorama.png" alt="" draggable="false">
+      <img id="img" src="tatooine-horizonte.jpg" alt="Diorama de Tatooine con horizonte" draggable="false">
+      <div id="soles"><div class="sol" id="sol1"><img src="soles/sol1-luz.png" alt=""></div><div class="sol" id="sol2"><img src="soles/sol2-luz.png" alt=""></div></div>
+      <svg id="rutas" viewBox="0 0 1536 1024" aria-hidden="true"></svg>
+      <div id="detalles"></div>
+      <div id="noche"></div>
+      <canvas id="fx" width="1536" height="1024"></canvas>
+      <div id="minis"></div>
+      <div id="nubes"><i></i><i></i><i></i></div>
+      <div id="puntos"></div>
+    </div>
+  </div>
+</main>
+
+<header class="panel" id="titulo">
+  <a class="volver" href="../../index.html" title="Volver a las pruebas">‹</a>
+  <div>
+    <div class="rotulo">Tatooine</div>
+    <small id="subtitulo"></small>
+  </div>
+</header>
+
+<nav id="zoom" aria-label="Acercar y alejar">
+  <button class="boton" id="mas" title="Acercar">+</button>
+  <button class="boton" id="menos" title="Alejar">−</button>
+  <button class="boton" id="todo" title="Ver todo el mapa">⤢</button>
+</nav>
+
+<aside class="panel" id="quienes" aria-label="Dónde está cada personaje">
+  <div class="cabeza"><span class="rotulo">¿Dónde está cada uno?</span>
+    <button id="plegar" title="Mostrar u ocultar el detalle" aria-expanded="false">☰</button></div>
+  <ul id="lista"></ul>
+  <p id="distancias"></p>
+</aside>
+<div class="panel" id="resumen" hidden></div>
+
+<section class="panel" id="preguntas" hidden><div class="cabeza"><span class="rotulo">Preguntas al mapa</span><button class="cerrar" id="cerrarPreguntas" title="Cerrar">×</button></div><ul id="listaPreguntas"></ul><p id="respuesta" hidden></p></section>
+
+<section class="panel" id="ficha" hidden></section>
+<div id="visor" hidden><img alt=""><p></p></div>
+
+<footer class="panel" id="tiempo">
+  <button class="boton" id="play" title="Reproducir la historia" aria-label="Reproducir la historia"></button>
+  <div id="linea">
+    <div id="evento"></div>
+    <p id="relato"></p>
+    <div id="mientras"></div>
+    <div id="pista">
+      <div id="avance"></div>
+      <div id="hitos"></div>
+      <input id="t" type="range" min="0" max="76" step="0.25" value="0" aria-label="Momento de la historia">
+    </div>
+  </div>
+  <button class="boton" id="abrirPreguntas" title="Preguntas al mapa" aria-expanded="false">?</button>
+  <div id="reloj"></div>
+</footer>
+
+<script src="../../datos/sw-ep4.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

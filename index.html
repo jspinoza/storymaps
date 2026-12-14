@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STORYMAPS · Pruebas</title>
+<link rel="stylesheet" href="comun/tema.css">
+<style>
+  body { padding: 48px 6vw; }
+  h1 { margin: 0; letter-spacing: .12em; }
+  p.sub { color: var(--crema-suave); margin: 6px 0 32px; }
+  #pruebas { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px; }
+  a.tarjeta { display: block; overflow: hidden; color: inherit; text-decoration: none; transition: border-color .15s, box-shadow .15s; }
+  a.tarjeta:hover, a.tarjeta:focus-visible { outline: none; border-color: var(--oro); box-shadow: 0 0 18px var(--oro-brillo); }
+  a.tarjeta img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; background: #05070c; }
+  a.tarjeta div { padding: 14px 18px 18px; }
+  a.tarjeta small { color: var(--crema-suave); display: block; margin-top: 6px; line-height: 1.4; }
+  .estado { float: right; font-size: 11px; color: var(--oro); border: 1px solid var(--oro); border-radius: 20px; padding: 2px 9px; }
+</style>
+<style>
+  body { padding: 48px 6vw; }
+  h1 { margin: 0; letter-spacing: .12em; }
+  p.sub { color: var(--crema-suave); margin: 6px 0 32px; }
+  #pruebas { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px; }
+  a.tarjeta { display: block; overflow: hidden; color: inherit; text-decoration: none; transition: border-color .15s, box-shadow .15s; }
+  a.tarjeta:hover, a.tarjeta:focus-visible { outline: none; border-color: var(--oro); box-shadow: 0 0 18px var(--oro-brillo); }
+  a.tarjeta img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; background: #05070c; }
+  a.tarjeta div { padding: 14px 18px 18px; }
+  a.tarjeta small { color: var(--crema-suave); display: block; margin-top: 6px; line-height: 1.4; }
+  .estado { float: right; font-size: 11px; color: var(--oro); border: 1px solid var(--oro); border-radius: 20px; padding: 2px 9px; }
+</style>
+</head>
+<body>
+<h1>STORYMAPS</h1>
+<p class="sub">Pruebas del atlas. Cada una vive en su carpeta y usa los mismos datos de la historia.</p>
+<div id="pruebas"></div>
+<script>
+/* Para agregar una prueba: crea su carpeta en pruebas/ y súmala aquí. */
+const PRUEBAS = [
+  { carpeta: "01-diorama-tatooine", titulo: "01 · Diorama de Tatooine", estado: "en revisión",
+    imagen: "tatooine-diorama.png",
+    nota: "Una imagen isométrica con zoom, lugares, personajes en el tiempo, rutas y distancias. Episodio IV." },
+  { carpeta: "02-tatooine-lejos", titulo: "02 · Tatooine desde lejos", estado: "en revisión",
+    imagen: "tatooine-lejos.png",
+    nota: "Más territorio y lugares más fieles a la película. Día y noche con los dos soles, sombras de nubes y etiquetas que se resumen al alejarse." },
+  { carpeta: "03-tatooine-horizonte", titulo: "03 · Tatooine con horizonte", estado: "en revisión",
+    imagen: "tatooine-horizonte.jpg",
+    nota: "El mismo territorio con la cámara más baja: el fondo del bloque se funde con las montañas y el cielo, como en el concepto. Relato, caminos y preguntas al mapa." },
+  { carpeta: "04-tatooine-planeta", titulo: "04 · Tatooine, el planeta", estado: "en revisión",
+    imagen: "planeta.jpg",
+    nota: "La región vista desde muy arriba, como en Google Earth: los lugares a su distancia real y nubes de polvo que pasan con su sombra." },
+  { carpeta: "05-entrada-galaxia", titulo: "05 · La galaxia", estado: "en revisión",
+    imagen: "img/concept-galaxia-2.png",
+    nota: "Portada STORYMAPS y la galaxia pintada sobre el mapa oficial: sistemas, regiones y rutas con zoom; Tatooine abre la prueba 04." },
+  { carpeta: "06-galaxia-3d", titulo: "06 · Galaxia 3D", estado: "en revisión",
+    imagen: "../07-atlas-3d/galaxia.jpg",
+    nota: "Primera galaxia en 3D con zoom continuo." },
+  { carpeta: "06-galaxia-3d-qween", titulo: "06 · Galaxia 3D (Qween)", estado: "en revisión",
+    imagen: "pruebas/06-galaxia-3d-qween/galaxia.jpg",
+    nota: "Primera galaxia en 3D con zoom continuo." },
+  { carpeta: "07-atlas-3d", titulo: "07 · Atlas 3D (versión actual)", estado: "actual",
+    imagen: "tatooine-real.png",
+    nota: "Galaxia 3D con 5.444 sistemas, ruta hiperespacial, sistema Tatooine con dos soles, el planeta y la bajada al terreno 3D con fichas y recorrido." },
+  { carpeta: "08-terreno-3d", titulo: "08 · Terreno 3D de Tatooine", estado: "actual",
+    imagen: "../04-tatooine-planeta/planeta.jpg",
+    nota: "El terreno con relieve, los lugares pintados, «Quiénes pasaron por aquí», «Ver todo el mapa» y el recorrido guiado." }
+];
+document.getElementById("pruebas").innerHTML = PRUEBAS.map(p => `
+  <a class="tarjeta panel" href="pruebas/${p.carpeta}/index.html">
+    <img src="pruebas/${p.carpeta}/${p.imagen}" alt="">
+    <div><span class="estado">${p.estado}</span><b>${p.titulo}</b><small>${p.nota}</small></div>
+  </a>`).join("");
+</script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Prueba 05 · La galaxia</title>
+<link rel="stylesheet" href="../../comun/tema.css">
+<link rel="stylesheet" href="style.css?v=6">
+</head>
+<body>
+<canvas id="lienzo" aria-label="La galaxia. Arrastra para moverte y usa la rueda para acercarte."></canvas>
+<div id="rotulos"></div>
+
+<header id="marca">
+  <a class="volver" href="../../index.html" title="Volver a las pruebas">‹</a>
+  <span class="raya"></span><b>STORYMAPS</b>
+</header>
+
+<nav id="barra" aria-label="Capas y filtros">
+  <button data-sec="sistemas" title="Sistemas">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <button data-sec="capas" title="Capas">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5M3 17l9 5 9-5"/></svg></button>
+  <button data-sec="personajes" title="Personajes">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5"/><path d="M16 5.2a3 3 0 010 5.6M18.5 20c0-2.6-1.3-4.5-3.3-5.2"/></svg></button>
+  <button data-sec="historias" title="Historias">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v15H6.5A2.5 2.5 0 004 20.5zM20 18v3H6.5A2.5 2.5 0 014 18.5"/></svg></button>
+  <button data-sec="ajustes" title="Ajustes">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></button>
+</nav>
+
+<aside id="panel" class="panel" hidden>
+  <div class="cabeza"><h3 id="panelTitulo"></h3><button class="cerrar" id="cerrarPanel" title="Cerrar">×</button></div>
+  <div id="panelCuerpo"></div>
+</aside>
+
+<label id="buscar" class="panel">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+  <input id="q" type="search" placeholder="Buscar sistema…" autocomplete="off" list="listaSistemas">
+  <datalist id="listaSistemas"></datalist>
+</label>
+
+<nav id="zoom" aria-label="Acercar y alejar">
+  <div class="grupo panel"><button id="mas" title="Acercar">+</button><button id="menos" title="Alejar">−</button></div>
+  <button class="panel solo" id="todo" title="Ver toda la galaxia">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+</nav>
+
+<aside id="ficha" class="panel" hidden>
+  <button class="cerrar" id="cerrarFicha" title="Cerrar">×</button>
+  <img id="fichaImg" alt="">
+  <div class="cuerpo">
+    <h2 id="fichaNombre"></h2>
+    <p id="fichaRegion"></p>
+    <p id="fichaDetalle"></p>
+    <button id="explorar" class="dorado" hidden>Explorar sistema <span>›</span></button>
+  </div>
+</aside>
+
+<footer id="tiempo" class="panel" aria-label="Línea de tiempo">
+  <span class="etiqueta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Línea de tiempo</span>
+  <ol id="eras"></ol>
+</footer>
+
+<div id="portada">
+  <img src="img/titulo.png" alt="STORYMAPS · Atlas de la galaxia">
+  <button id="entrar" class="dorado">Entrar</button>
+</div>
+<div id="velo"></div>
+
+<script src="../04-tatooine-planeta/lib/three.min.js"></script>
+<script src="../../datos/planetas.js"></script>
+<script src="../../datos/galaxia.js"></script>
+<script src="app.js?v=6"></script>
+</body>
+</html>

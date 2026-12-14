@@ -1,0 +1,43 @@
+/* Tema común de STORYMAPS: colores y piezas de interfaz tomados del concepto aprobado
+   (Recursos/concepto-tatooine-referencia.png). Todas las pruebas lo usan. */
+:root {
+  --fondo: #0b0f1a;
+  --panel: rgba(17, 22, 36, .86);
+  --panel-borde: rgba(243, 227, 195, .16);
+  --crema: #f3e3c3;
+  --crema-suave: rgba(243, 227, 195, .62);
+  --oro: #f5b54a;
+  --oro-brillo: rgba(245, 181, 74, .55);
+  --radio: 18px;
+  --fuente: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--fondo); color: var(--crema); font-family: var(--fuente); }
+button { font: inherit; color: inherit; cursor: pointer; }
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--panel-borde);
+  border-radius: var(--radio);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .45);
+}
+.boton {
+  display: grid; place-items: center;
+  width: 46px; height: 46px;
+  background: var(--panel);
+  border: 1px solid var(--panel-borde);
+  border-radius: 14px;
+  color: var(--crema);
+  font-size: 20px; font-weight: 600;
+  transition: border-color .15s, box-shadow .15s, color .15s;
+}
+.boton:hover, .boton:focus-visible, .boton.activo {
+  outline: none;
+  color: var(--oro);
+  border-color: var(--oro);
+  box-shadow: 0 0 14px var(--oro-brillo);
+}
+.rotulo {
+  letter-spacing: .08em; text-transform: uppercase; font-weight: 700; font-size: 13px;
+}
